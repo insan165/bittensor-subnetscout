@@ -1,0 +1,1 @@
+{"name":"subnetscout","version":"1.0.0","type":"module","description":"AI agent that routes tasks to the best Bittensor subnet","scripts":{"start":"node src/server.js","cli":"node scripts/cli.js"},"license":"MIT"}

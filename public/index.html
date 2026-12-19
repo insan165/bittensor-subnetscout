@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubnetScout — AI agent that routes tasks to the best Bittensor subnet</title>
+<style>body{font-family:system-ui;background:#0b1020;color:#e8ecf8;margin:0;padding:24px;max-width:900px;margin:auto}h1{font-size:28px}.card{background:#151b33;border:1px solid #26305a;border-radius:14px;padding:16px;margin:14px 0}input,button{font-size:16px;padding:12px;border-radius:10px;border:1px solid #33407a}input{width:72%;background:#0e1430;color:#fff}button{background:#f5c542;color:#111;font-weight:700;cursor:pointer}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #26305a;text-align:left}.badge{background:#24306b;padding:2px 8px;border-radius:99px;font-size:12px}pre{white-space:pre-wrap;background:#0e1430;padding:12px;border-radius:10px}</style></head>
+<body><h1>🛰️ SubnetScout</h1><p>An AI agent that routes your task to the best Bittensor subnet — transparent scoring, cost &amp; quality report.</p>
+<div class="card"><input id="p" placeholder="Ask anything: research, prediction, code, text..."><button onclick="run()">Route &amp; Run</button>
+<div id="out"></div></div>
+<div class="card"><h3>Subnet catalog</h3><div id="cat">loading…</div></div>
+<div class="card"><h3>History</h3><div id="hist"></div></div>
+<script>
+async function load(){const s=await(await fetch('/api/subnets')).json();
+cat.innerHTML='<table><tr><th>NetUID</th><th>Subnet</th><th>Capabilities</th><th>Latency</th><th>Cost τ</th><th>Quality</th></tr>'+s.map(x=>`<tr><td>${x.netuid}</td><td>${x.name}</td><td>${x.capabilities.join(', ')}</td><td>${x.latencyMs}ms</td><td>${x.costTao}</td><td>${x.quality}</td></tr>`).join('')+'</table>';
+const h=await(await fetch('/api/history')).json();
+hist.innerHTML=h.length?h.map(x=>`<p><span class="badge">${x.taskType}</span> SN${x.chosen.netuid} ${x.chosen.name} — score ${x.chosen.score}, ${x.result.mode}, ${x.result.latencyMs}ms<br><small>${x.prompt}</small></p>`).join(''):'No tasks yet.';}
+async function run(){out.innerHTML='Routing…';const r=await(await fetch('/api/task',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:p.value})})).json();
+out.innerHTML=`<p>Task type <span class="badge">${r.taskType}</span> → <b>SN${r.chosen.netuid} ${r.chosen.name}</b> (score ${r.chosen.score}, est. ${r.chosen.estCostTao} τ, mode ${r.result.mode}, ${r.result.latencyMs}ms)</p><pre>${r.result.output}</pre><p>Alternatives: ${r.comparisons.map(c=>`SN${c.netuid} ${c.name} (${c.score})`).join(' · ')}</p>`;load();}
+load();
+</script></body></html>

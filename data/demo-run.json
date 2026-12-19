@@ -1,0 +1,49 @@
+{
+  "prompt": "Explain in two sentences why routing AI tasks across Bittensor subnets matters",
+  "taskType": "text",
+  "chosen": {
+    "netuid": 1,
+    "name": "Apex / Text Prompting",
+    "score": 0.901,
+    "estCostTao": 0.00012,
+    "quality": 0.86
+  },
+  "result": {
+    "output": "[simulated SN1 Apex / Text Prompting] Would process: \"Explain in two sentences why routing AI tasks across Bittensor subnets matters\"",
+    "latencyMs": 806,
+    "mode": "simulated-fallback",
+    "error": "public inference HTTP 401 {\"success\":false,\"error\":{\"message\":\"A valid API key is required. Get one at https://enter.pollinations.ai/keys, or buy "
+  },
+  "comparisons": [
+    {
+      "netuid": 64,
+      "name": "Chutes / Serverless Inference",
+      "score": 0.901,
+      "estLatencyMs": 800,
+      "estCostTao": 0.00018,
+      "quality": 0.9
+    },
+    {
+      "netuid": 5,
+      "name": "Open Kaito / Search",
+      "score": 0.854,
+      "estLatencyMs": 1400,
+      "estCostTao": 0.0002,
+      "quality": 0.82
+    },
+    {
+      "netuid": 18,
+      "name": "Cortex.t / Vision & Text",
+      "score": 0.8415,
+      "estLatencyMs": 1600,
+      "estCostTao": 0.00025,
+      "quality": 0.84
+    }
+  ],
+  "costReport": {
+    "estimatedTao": 0.00012,
+    "actualMode": "simulated-fallback",
+    "note": "Simulated execution; no TAO spent."
+  },
+  "ts": "2026-12-19T08:57:10.920Z"
+}
